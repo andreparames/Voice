@@ -11,9 +11,9 @@ trail:
     recording:
       android:
         - android_forceStop:
-            appId: de.ph1b.audiobook
+            appId: de.ph1b.audiobook.fork
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: de.ph1b.audiobook.fork
         - tapOnElementBySelector:
             nodeSelector:
               containsChild:
@@ -61,7 +61,7 @@ trail:
     recording:
       android:
         - openApp:
-            appId: de.ph1b.audiobook
+            appId: de.ph1b.audiobook.fork
         - assertVisibleBySelector:
             nodeSelector:
               androidAccessibility:
