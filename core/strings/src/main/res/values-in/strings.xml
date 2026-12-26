@@ -73,6 +73,7 @@
     <string name="book.delete.dialog.confirm_files">Hapus berkas saya</string>
     <string name="book.delete.dialog.message">Berkas akan dihapus secara permanen dari perangkat Anda. Berkas tersebut tidak dapat dipulihkan.</string>
     <string name="book.delete.dialog.title">Hapus buku</string>
+    <string name="book.delete_all.dialog.title">Hapus semua buku yang selesai?</string>
     <string name="book.download.action">Unduh</string>
     <string name="book.download.failed">Unduhan tidak selesai</string>
     <string name="book.download.needs_sd_card">Masukkan kartu SD untuk mengunduh</string>
@@ -283,6 +284,7 @@
     <string name="library.category.completed.title">Selesai</string>
     <string name="library.category.current.title">Sedang didengarkan</string>
     <string name="library.category.not_started.title">Belum dimulai</string>
+    <string name="library.completed.delete_all">Hapus semua</string>
     <string name="library.continue_listening">Lanjutkan mendengarkan</string>
     <string name="library.empty.add_first_book">Mari tambahkan folder buku audio Anda sehingga Anda dapat mulai mendengarkan!</string>
     <string name="library.empty.title">Buku audio tidak ditemukan</string>

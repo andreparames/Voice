@@ -82,6 +82,7 @@
     <string name="book.delete.dialog.confirm_files">Vymazať moje súbory</string>
     <string name="book.delete.dialog.message">Súbory sa natrvalo odstránia z vášho zariadenia. Už ich nebude možné obnoviť.</string>
     <string name="book.delete.dialog.title">Vymazať knihu</string>
+    <string name="book.delete_all.dialog.title">Vymazať všetky vypočuté knihy?</string>
     <string name="book.download.action">Stiahnuť</string>
     <string name="book.download.failed">Sťahovanie sa nepodarilo dokončiť</string>
     <string name="book.download.needs_sd_card">Na stiahnutie vložte SD kartu</string>
@@ -340,6 +341,7 @@
     <string name="library.category.completed.title">Vypočuté</string>
     <string name="library.category.current.title">Rozpočúvané</string>
     <string name="library.category.not_started.title">Ešte nepočúvané</string>
+    <string name="library.completed.delete_all">Vymazať všetko</string>
     <string name="library.continue_listening">Pokračovať v počúvaní</string>
     <string name="library.empty.add_first_book">Pridajte si priečinok so zvukovými knihami, aby ste mohli začať počúvať!</string>
     <string name="library.empty.title">Nenašli sa žiadne zvukové knihy</string>

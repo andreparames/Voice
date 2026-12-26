@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Iscantzella sos documentos meos</string>
     <string name="book.delete.dialog.message">Custu iscantzellat pro semper sos documentos dae su dispositivu tuo. Non los as a pòdere recuperare.</string>
     <string name="book.delete.dialog.title">Iscantzella su libru</string>
+    <string name="book.delete_all.dialog.title">Iscantzellare totos sos libros acabbados?</string>
     <string name="book.download.action">Iscàrriga</string>
     <string name="book.download.failed">S\'iscarrigamentu no at funtzionadu</string>
     <string name="book.download.needs_sd_card">Pone s\'ischeda SD pro iscarrigare</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Acabbadu</string>
     <string name="library.category.current.title">In cursu</string>
     <string name="library.category.not_started.title">Galu no incumintzadu</string>
+    <string name="library.completed.delete_all">Iscantzella totu</string>
     <string name="library.continue_listening">Sighi a ascurtare</string>
     <string name="library.empty.add_first_book">Agiungamus sa cartella de audiolibros tua in manera chi potzas incumintzare a ascurtare!</string>
     <string name="library.empty.title">Perunu audiolibru agatadu</string>

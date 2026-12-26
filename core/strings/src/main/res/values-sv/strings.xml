@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Ta bort mina filer</string>
     <string name="book.delete.dialog.message">Filerna tas bort permanent från din enhet. Du kan inte få tillbaka dem.</string>
     <string name="book.delete.dialog.title">Ta bort bok</string>
+    <string name="book.delete_all.dialog.title">Ta bort alla färdiglyssnade böcker?</string>
     <string name="book.download.action">Ladda ned</string>
     <string name="book.download.failed">Nedladdningen blev inte klar</string>
     <string name="book.download.needs_sd_card">Sätt i SD-kortet för att ladda ned</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Färdiglyssnade</string>
     <string name="library.category.current.title">Pågående</string>
     <string name="library.category.not_started.title">Inte påbörjade</string>
+    <string name="library.completed.delete_all">Ta bort alla</string>
     <string name="library.continue_listening">Fortsätt lyssna</string>
     <string name="library.empty.add_first_book">Lägg till din ljudboksmapp för att börja lyssna!</string>
     <string name="library.empty.title">Inga ljudböcker hittades</string>

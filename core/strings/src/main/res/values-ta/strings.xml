@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">எனது கோப்புகளை நீக்கவும்</string>
     <string name="book.delete.dialog.message">கோப்புகள் உங்கள் சாதனத்திலிருந்து நிரந்தரமாக நீக்கப்படும். அவற்றை மீட்டெடுக்க முடியாது.</string>
     <string name="book.delete.dialog.title">புத்தகத்தை நீக்கு</string>
+    <string name="book.delete_all.dialog.title">முடித்த அனைத்துப் புத்தகங்களையும் நீக்கவா?</string>
     <string name="book.download.action">பதிவிறக்கு</string>
     <string name="book.download.failed">பதிவிறக்கம் முடியவில்லை</string>
     <string name="book.download.needs_sd_card">பதிவிறக்க SD கார்டைச் செருகவும்</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">முடித்தவை</string>
     <string name="library.category.current.title">தற்போது கேட்பவை</string>
     <string name="library.category.not_started.title">இன்னும் தொடங்கப்படவில்லை</string>
+    <string name="library.completed.delete_all">அனைத்தையும் நீக்கு</string>
     <string name="library.continue_listening">தொடர்ந்து கேளுங்கள்</string>
     <string name="library.empty.add_first_book">கேட்கத் தொடங்க, உங்கள் ஆடியோபுக் கோப்புறையைச் சேர்ப்போம்!</string>
     <string name="library.empty.title">ஆடியோபுக்குகள் எதுவும் கிடைக்கவில்லை</string>

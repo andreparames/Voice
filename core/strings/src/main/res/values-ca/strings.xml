@@ -79,6 +79,7 @@
     <string name="book.delete.dialog.confirm_files">Suprimeix els fitxers</string>
     <string name="book.delete.dialog.message">Els fitxers se suprimiran del dispositiu per sempre. No els podreu recuperar.</string>
     <string name="book.delete.dialog.title">Suprimeix el llibre</string>
+    <string name="book.delete_all.dialog.title">Voleu suprimir tots els llibres completats?</string>
     <string name="book.download.action">Baixa</string>
     <string name="book.download.failed">La baixada no s\'ha completat</string>
     <string name="book.download.needs_sd_card">Inseriu la targeta SD per baixar</string>
@@ -321,6 +322,7 @@
     <string name="library.category.completed.title">Completat</string>
     <string name="library.category.current.title">En curs</string>
     <string name="library.category.not_started.title">No començat</string>
+    <string name="library.completed.delete_all">Suprimeix-ho tot</string>
     <string name="library.continue_listening">Continua escoltant</string>
     <string name="library.empty.add_first_book">Afegiu la carpeta dels vostres audiollibres per començar a escoltar!</string>
     <string name="library.empty.title">No s\'ha trobat cap audiollibre</string>

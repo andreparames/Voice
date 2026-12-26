@@ -58,6 +58,9 @@ import voice.core.scanner.MediaScanTrigger
 import voice.core.ui.GridCount
 import voice.core.ui.GridMode
 import voice.core.ui.GridModeStore
+import voice.features.bookOverview.deleteBook.CompletedBooksDeleter
+import voice.features.bookOverview.deleteBook.DeleteCompletedViewState
+import voice.features.bookOverview.deleteBook.completedBooksToDelete
 import voice.features.bookOverview.di.BookOverviewScope
 import voice.features.bookOverview.editBook.nameSuggestions
 import voice.features.bookOverview.freeBooks.LibraryFreeBooks
@@ -111,11 +114,14 @@ class BookOverviewViewModel(
   private val freeBooks: LibraryFreeBooks,
   private val freeBookLibrary: FreeBookLibrary,
   private val freeBooksExperiment: FreeBooksExperiment,
+  private val completedBooksDeleter: CompletedBooksDeleter,
 ) {
 
   private val scope = MainScope(dispatcherProvider)
   private var selection by mutableStateOf<Set<BookId>?>(null)
   private var selectionEdit by mutableStateOf<SelectionEditViewState?>(null)
+  private var deleteCompleted by mutableStateOf<DeleteCompletedViewState?>(null)
+  private var pendingCompletedDeletion: List<Book> = emptyList()
 
   private var shownBookIds: Set<BookId> = emptySet()
 
@@ -130,6 +136,9 @@ class BookOverviewViewModel(
 
   internal val booksEdited: SharedFlow<BooksEdited>
     field = MutableSharedFlow<BooksEdited>(extraBufferCapacity = 1)
+
+  internal val completedDeletionFailed: SharedFlow<Unit>
+    field = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
   fun attach() {
     mediaScanner.scan()
@@ -252,6 +261,7 @@ class BookOverviewViewModel(
     // guard: a deleted book can stay the current one
     val currentBookId = currentBook.id?.takeIf { id -> books.any { it.id == id } }
     val bookIds = remember(books) { books.mapTo(mutableSetOf()) { it.id } }
+    val deletableCompletedCount = remember(books) { books.completedBooksToDelete().size }
     SideEffect { shownBookIds = bookIds }
     // product: books that leave the library, like hidden ones, leave the selection too, so they
     // don't come back selected
@@ -389,6 +399,8 @@ class BookOverviewViewModel(
       showFreeBooksStart = showFreeBooksStart,
       // product: a free book keeps the row after the test ends; the start already has the button
       showFindMoreFreeBooks = hasFreeBooks || (inFreeBooksTest && !showFreeBooksStart),
+      deletableCompletedCount = deletableCompletedCount,
+      deleteCompleted = deleteCompleted,
     )
   }
 
@@ -526,6 +538,48 @@ class BookOverviewViewModel(
   internal fun onUndoHide(ids: List<BookId>) {
     scope.launch {
       bookHider.show(ids)
+    }
+  }
+
+  fun onDeleteCompletedClick() {
+    scope.launch {
+      val books = repo.all().filter { it.id in shownBookIds }.completedBooksToDelete()
+      if (books.isEmpty()) return@launch
+      pendingCompletedDeletion = books
+      deleteCompleted =
+        DeleteCompletedViewState(
+          bookCount = books.size,
+          fileCount = books.sumOf { it.chapters.size },
+          deleteCheckBoxChecked = false,
+        )
+    }
+  }
+
+  internal fun onDeleteCompletedCheck(checked: Boolean) {
+    val state = deleteCompleted?.takeUnless { it.deleting } ?: return
+    deleteCompleted = state.copy(deleteCheckBoxChecked = checked)
+  }
+
+  internal fun onDeleteCompletedDismiss() {
+    if (deleteCompleted?.deleting == true) return
+    deleteCompleted = null
+    pendingCompletedDeletion = emptyList()
+  }
+
+  internal fun onConfirmDeleteCompleted() {
+    val state = deleteCompleted ?: return
+    if (!state.confirmButtonEnabled) return
+    val books = pendingCompletedDeletion
+    deleteCompleted = state.copy(deleting = true, processedCount = 0)
+    scope.launch {
+      val result =
+        completedBooksDeleter.delete(books) { processed ->
+          deleteCompleted = deleteCompleted?.copy(processedCount = processed)
+        }
+      pendingCompletedDeletion = emptyList()
+      deleteCompleted = null
+      Logger.d("Deleted ${result.deletedBooks} completed books, ${result.failedBooks} failed")
+      if (result.failedBooks > 0) completedDeletionFailed.emit(Unit)
     }
   }
 

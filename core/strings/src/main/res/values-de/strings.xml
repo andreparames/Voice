@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Meine Dateien löschen</string>
     <string name="book.delete.dialog.message">Die Dateien werden endgültig von Deinem Gerät gelöscht. Du kannst sie nicht wiederherstellen.</string>
     <string name="book.delete.dialog.title">Buch löschen</string>
+    <string name="book.delete_all.dialog.title">Alle abgeschlossenen Bücher löschen?</string>
     <string name="book.download.action">Herunterladen</string>
     <string name="book.download.failed">Der Download hat nicht geklappt</string>
     <string name="book.download.needs_sd_card">Zum Herunterladen SD-Karte einlegen</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Abgeschlossen</string>
     <string name="library.category.current.title">Aktuell</string>
     <string name="library.category.not_started.title">Neu</string>
+    <string name="library.completed.delete_all">Alle löschen</string>
     <string name="library.continue_listening">Weiterhören</string>
     <string name="library.empty.add_first_book">Füge Deinen Hörbuchordner hinzu, damit Du mit dem Hören beginnen kannst!</string>
     <string name="library.empty.title">Keine Hörbücher gefunden</string>

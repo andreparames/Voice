@@ -65,6 +65,7 @@ import voice.core.data.BookId
 import voice.core.strings.R as StringsR
 import voice.core.ui.PlayButton
 import voice.core.ui.VoiceTheme
+import voice.features.bookOverview.deleteBook.DeleteCompletedSheet
 import voice.features.bookOverview.di.BookOverviewGraph
 import voice.features.bookOverview.overview.AuthorEntryViewState
 import voice.features.bookOverview.overview.BookOverviewItemViewState
@@ -185,6 +186,12 @@ fun BookOverviewScreen(modifier: Modifier = Modifier) {
   LaunchedEffect(bookOverviewViewModel) {
     bookOverviewViewModel.selectionRequests.collect(bookOverviewViewModel::onSelectionStart)
   }
+  val genericError = stringResource(StringsR.string.common_error_generic_message)
+  LaunchedEffect(bookOverviewViewModel) {
+    bookOverviewViewModel.completedDeletionFailed.collect {
+      snackbarHostState.showSnackbar(genericError)
+    }
+  }
 
   BookOverview(
     viewState = viewState,
@@ -217,6 +224,10 @@ fun BookOverviewScreen(modifier: Modifier = Modifier) {
     onSelectionEdit = bookOverviewViewModel::onSelectionEdit,
     onSelectionHide = bookOverviewViewModel::onSelectionHide,
     onSelectionShow = bookOverviewViewModel::onSelectionShow,
+    onDeleteCompletedClick = bookOverviewViewModel::onDeleteCompletedClick,
+    onDeleteCompletedCheck = bookOverviewViewModel::onDeleteCompletedCheck,
+    onDeleteCompletedDismiss = bookOverviewViewModel::onDeleteCompletedDismiss,
+    onConfirmDeleteCompleted = bookOverviewViewModel::onConfirmDeleteCompleted,
     snackbarHostState = snackbarHostState,
     modifier = modifier,
   )
@@ -261,6 +272,10 @@ internal fun BookOverview(
   onSelectionEdit: (BookField) -> Unit,
   onSelectionHide: () -> Unit,
   onSelectionShow: () -> Unit,
+  onDeleteCompletedClick: () -> Unit,
+  onDeleteCompletedCheck: (Boolean) -> Unit,
+  onDeleteCompletedDismiss: () -> Unit,
+  onConfirmDeleteCompleted: () -> Unit,
   modifier: Modifier = Modifier,
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
@@ -366,6 +381,7 @@ internal fun BookOverview(
         onFindFreeBooksClick = onFindFreeBooksClick,
         onHiddenBooksClick = { showFilterSheet = true },
         onSelectionToggle = onSelectionToggle,
+        onDeleteCompletedClick = onDeleteCompletedClick,
       )
       AnimatedContent(
         targetState = viewState.selection,
@@ -399,6 +415,14 @@ internal fun BookOverview(
       onShowNotDownloadedBooksChange = onShowNotDownloadedBooksChange,
       onSourceChange = onSourceChange,
       onDismiss = { showFilterSheet = false },
+    )
+  }
+  viewState.deleteCompleted?.let { state ->
+    DeleteCompletedSheet(
+      viewState = state,
+      onDismiss = onDeleteCompletedDismiss,
+      onConfirmDeletion = onConfirmDeleteCompleted,
+      onDeleteCheckBoxCheck = onDeleteCompletedCheck,
     )
   }
 }
@@ -456,6 +480,10 @@ fun BookOverviewPreview(
       onSelectionEdit = {},
       onSelectionHide = {},
       onSelectionShow = {},
+      onDeleteCompletedClick = {},
+      onDeleteCompletedCheck = {},
+      onDeleteCompletedDismiss = {},
+      onConfirmDeleteCompleted = {},
     )
   }
 }

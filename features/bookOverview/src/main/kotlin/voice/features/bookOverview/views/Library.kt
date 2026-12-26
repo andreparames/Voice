@@ -90,6 +90,7 @@ internal fun Library(
   onFindFreeBooksClick: () -> Unit,
   onHiddenBooksClick: () -> Unit,
   onSelectionToggle: (List<BookId>) -> Unit,
+  onDeleteCompletedClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var entered by rememberSaveable { mutableStateOf(false) }
@@ -215,6 +216,12 @@ internal fun Library(
           Header(
             category = category,
             count = items.size,
+            onDeleteClick =
+              if (finished && viewState.deletableCompletedCount > 0) {
+                onDeleteCompletedClick
+              } else {
+                null
+              },
             modifier =
               Modifier.entrance(entrance, headerIndex)
                 .padding(top = 32.dp, bottom = 12.dp, start = 4.dp),

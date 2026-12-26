@@ -1,13 +1,10 @@
 package voice.features.bookOverview.deleteBook
 
-import android.app.Application
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
-import androidx.documentfile.provider.DocumentFile
 import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import voice.core.common.DispatcherProvider
 import voice.core.common.MainScope
 import voice.core.data.BookId
@@ -26,7 +23,7 @@ import voice.navigation.Navigator
 @SingleIn(BookActionsScope::class)
 @ContributesIntoSet(BookActionsScope::class)
 class DeleteBookViewModel(
-  private val application: Application,
+  private val bookFileDeleter: BookFileDeleter,
   private val mediaScanTrigger: MediaScanTrigger,
   private val repo: BookRepository,
   private val navigator: Navigator,
@@ -88,10 +85,7 @@ class DeleteBookViewModel(
     if (state != null) {
       check(state.confirmButtonEnabled)
       scope.launch {
-        val deleted =
-          withContext(dispatcherProvider.io) {
-            DocumentFile.fromSingleUri(application, state.id.toUri())?.delete() == true
-          }
+        val deleted = bookFileDeleter.delete(state.id)
         if (deleted) {
           navigator.remove(Destination.Playback(state.id))
           // order: first, so that the player cannot load the book again before it unloads it

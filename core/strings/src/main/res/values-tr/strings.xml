@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Dosyalarımı sil</string>
     <string name="book.delete.dialog.message">Dosyalar cihazınızdan kalıcı olarak silinir. Geri getiremezsiniz.</string>
     <string name="book.delete.dialog.title">Kitabı sil</string>
+    <string name="book.delete_all.dialog.title">Tamamlanan tüm kitaplar silinsin mi?</string>
     <string name="book.download.action">İndir</string>
     <string name="book.download.failed">İndirme tamamlanamadı</string>
     <string name="book.download.needs_sd_card">İndirmek için SD kartı takın</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Tamamlandı</string>
     <string name="library.category.current.title">Dinleniyor</string>
     <string name="library.category.not_started.title">Henüz başlanmadı</string>
+    <string name="library.completed.delete_all">Tümünü sil</string>
     <string name="library.continue_listening">Dinlemeye devam et</string>
     <string name="library.empty.add_first_book">Dinlemeye başlayabilmeniz için sesli kitap klasörünüzü ekleyelim!</string>
     <string name="library.empty.title">Sesli kitap bulunamadı</string>

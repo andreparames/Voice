@@ -1,6 +1,7 @@
 package voice.features.bookOverview.views
 
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
@@ -13,8 +14,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import org.junit.Rule
 import org.junit.runner.RunWith
+import voice.core.data.BookCategory
+import voice.core.data.BookId
 import voice.core.ui.VoiceTheme
+import voice.features.bookOverview.overview.BookOverviewItemViewState
 import voice.features.bookOverview.overview.BookOverviewViewState
+import voice.features.bookOverview.overview.BookTime
+import voice.features.bookOverview.overview.LibraryItem
 
 @RunWith(AndroidJUnit4::class)
 class LibraryActionsTest {
@@ -22,6 +28,7 @@ class LibraryActionsTest {
   @get:Rule val compose = createComposeRule()
 
   private var clicks = 0
+  private var deletions = 0
 
   @Test
   fun `library, an audio series, the row find more free audio series opens the free audio series`() {
@@ -50,9 +57,48 @@ class LibraryActionsTest {
     assertEquals(1, clicks)
   }
 
+  @Test
+  fun `completed section offers delete all and opens the confirmation`() {
+    setContent(
+      deletableCompletedCount = 1,
+      sections =
+        mapOf(
+          BookCategory.FINISHED to
+            listOf(
+              LibraryItem.Book(
+                BookId("1"),
+                mutableStateOf(
+                  BookOverviewItemViewState(
+                    name = "Finished",
+                    author = null,
+                    cover = null,
+                    progress = 1F,
+                    id = BookId("1"),
+                    time = BookTime.Duration("1:00"),
+                  ),
+                ),
+              ),
+            ),
+        ),
+    )
+
+    compose.onNodeWithText("Delete all").performClick()
+
+    assertEquals(expected = 1, actual = deletions)
+  }
+
+  @Test
+  fun `without completed books there is no delete all`() {
+    setContent()
+
+    compose.onAllNodesWithText("Delete all").assertCountEquals(0)
+  }
+
   private fun setContent(
     showFindMoreFreeBooks: Boolean = false,
     showSignInToSync: Boolean = false,
+    deletableCompletedCount: Int = 0,
+    sections: Map<BookCategory, List<LibraryItem>> = emptyMap(),
   ) {
     compose.setContent {
       VoiceTheme {
@@ -62,6 +108,8 @@ class LibraryActionsTest {
               isLoading = false,
               showSignInToSync = showSignInToSync,
               showFindMoreFreeBooks = showFindMoreFreeBooks,
+              sections = sections,
+              deletableCompletedCount = deletableCompletedCount,
             ),
           gridState = rememberLazyGridState(),
           onBookClick = {},
@@ -83,6 +131,7 @@ class LibraryActionsTest {
           onFindFreeBooksClick = { clicks++ },
           onHiddenBooksClick = {},
           onSelectionToggle = {},
+          onDeleteCompletedClick = { deletions++ },
         )
       }
     }

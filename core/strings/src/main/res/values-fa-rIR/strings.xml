@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">فایلهای من را پاک کن</string>
     <string name="book.delete.dialog.message">فایل‌ها برای همیشه از دستگاه شما حذف می‌شوند. دیگر نمی‌توانید آن‌ها را برگردانید.</string>
     <string name="book.delete.dialog.title">پاک کردن کتاب</string>
+    <string name="book.delete_all.dialog.title">پاک کردن همه کتاب‌های تمام‌شده؟</string>
     <string name="book.download.action">دانلود</string>
     <string name="book.download.failed">دانلود کامل نشد</string>
     <string name="book.download.needs_sd_card">برای دانلود، کارت SD را وارد کنید</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">تمام‌شده</string>
     <string name="library.category.current.title">جاری</string>
     <string name="library.category.not_started.title">هنوز شروع نشده</string>
+    <string name="library.completed.delete_all">پاک کردن همه</string>
     <string name="library.continue_listening">ادامهٔ گوش دادن</string>
     <string name="library.empty.add_first_book">پوشه کتاب صوتی خود را اضافه کنید تا بتوانید شروع به گوش دادن کنید!</string>
     <string name="library.empty.title">هیچ کتاب صوتی‌ای پیدا نشد</string>

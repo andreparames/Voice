@@ -73,6 +73,7 @@
     <string name="book.delete.dialog.confirm_files">刪除我的檔案</string>
     <string name="book.delete.dialog.message">這會將檔案從你的裝置上永久刪除，而且無法復原。</string>
     <string name="book.delete.dialog.title">刪除有聲書</string>
+    <string name="book.delete_all.dialog.title">刪除所有已聽完的有聲書？</string>
     <string name="book.download.action">下載</string>
     <string name="book.download.failed">下載未完成</string>
     <string name="book.download.needs_sd_card">請插入 SD 卡以下載</string>
@@ -283,6 +284,7 @@
     <string name="library.category.completed.title">已聽完</string>
     <string name="library.category.current.title">收聽中</string>
     <string name="library.category.not_started.title">尚未開始</string>
+    <string name="library.completed.delete_all">全部刪除</string>
     <string name="library.continue_listening">繼續收聽</string>
     <string name="library.empty.add_first_book">先新增你的有聲書資料夾，就可以開始收聽囉！</string>
     <string name="library.empty.title">找不到有聲書</string>

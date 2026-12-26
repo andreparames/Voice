@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Fájlok törlése</string>
     <string name="book.delete.dialog.message">A fájlok véglegesen törlődnek az eszközről. Nem lehet visszaállítani őket.</string>
     <string name="book.delete.dialog.title">Könyv törlése</string>
+    <string name="book.delete_all.dialog.title">Minden befejezett könyv törlése?</string>
     <string name="book.download.action">Letöltés</string>
     <string name="book.download.failed">A letöltés nem fejeződött be</string>
     <string name="book.download.needs_sd_card">A letöltéshez helyezze be az SD-kártyát</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Befejezett</string>
     <string name="library.category.current.title">Aktuális</string>
     <string name="library.category.not_started.title">Még nem elkezdett</string>
+    <string name="library.completed.delete_all">Összes törlése</string>
     <string name="library.continue_listening">Hallgatás folytatása</string>
     <string name="library.empty.add_first_book">Adja hozzá a hangoskönyveit tartalmazó mappát, hogy elkezdhesse a hallgatást!</string>
     <string name="library.empty.title">Nem található hangoskönyv</string>

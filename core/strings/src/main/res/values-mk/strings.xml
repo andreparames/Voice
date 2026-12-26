@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Избриши ги моите датотеки</string>
     <string name="book.delete.dialog.message">Ова трајно ги брише датотеките од вашиот уред. Нема да можете да ги вратите.</string>
     <string name="book.delete.dialog.title">Избриши книга</string>
+    <string name="book.delete_all.dialog.title">Избриши ги сите завршени книги?</string>
     <string name="book.download.action">Преземи</string>
     <string name="book.download.failed">Преземањето не заврши</string>
     <string name="book.download.needs_sd_card">Ставете ја SD-картичката за да преземате</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Завршени</string>
     <string name="library.category.current.title">Тековни</string>
     <string name="library.category.not_started.title">Непочнати</string>
+    <string name="library.completed.delete_all">Избриши ги сите</string>
     <string name="library.continue_listening">Продолжи со слушање</string>
     <string name="library.empty.add_first_book">Ајде да ги додадеме вашите аудио книги за да почнете со слушање!</string>
     <string name="library.empty.title">Не се пронајдени аудио книги</string>

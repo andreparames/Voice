@@ -73,6 +73,7 @@
     <string name="book.delete.dialog.confirm_files">ファイルを削除</string>
     <string name="book.delete.dialog.message">ファイルはデバイスから完全に削除されます。元に戻すことはできません。</string>
     <string name="book.delete.dialog.title">ブックの削除</string>
+    <string name="book.delete_all.dialog.title">完了したブックをすべて削除しますか？</string>
     <string name="book.download.action">ダウンロード</string>
     <string name="book.download.failed">ダウンロードが完了しませんでした</string>
     <string name="book.download.needs_sd_card">ダウンロードするには SD カードを挿入してください</string>
@@ -283,6 +284,7 @@
     <string name="library.category.completed.title">完了</string>
     <string name="library.category.current.title">聴きかけ</string>
     <string name="library.category.not_started.title">未再生</string>
+    <string name="library.completed.delete_all">すべて削除</string>
     <string name="library.continue_listening">続きを聴く</string>
     <string name="library.empty.add_first_book">オーディオブックのフォルダーを追加して、聴き始めましょう！</string>
     <string name="library.empty.title">オーディオブックが見つかりません</string>

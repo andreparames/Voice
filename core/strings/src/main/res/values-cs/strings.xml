@@ -82,6 +82,7 @@
     <string name="book.delete.dialog.confirm_files">Odstranit mé soubory</string>
     <string name="book.delete.dialog.message">Soubory budou z vašeho zařízení trvale odstraněny. Už je nebude možné obnovit.</string>
     <string name="book.delete.dialog.title">Odstranit knihu</string>
+    <string name="book.delete_all.dialog.title">Odstranit všechny dokončené knihy?</string>
     <string name="book.download.action">Stáhnout</string>
     <string name="book.download.failed">Stahování se nepodařilo dokončit</string>
     <string name="book.download.needs_sd_card">Pro stažení vložte SD kartu</string>
@@ -340,6 +341,7 @@
     <string name="library.category.completed.title">Dokončené</string>
     <string name="library.category.current.title">Aktuální</string>
     <string name="library.category.not_started.title">Nezačaté</string>
+    <string name="library.completed.delete_all">Odstranit vše</string>
     <string name="library.continue_listening">Pokračovat v poslechu</string>
     <string name="library.empty.add_first_book">Pojďme přidat vaši složku s audioknihami ať můžete začít poslouchat!</string>
     <string name="library.empty.title">Nenašly se žádné audioknihy</string>
