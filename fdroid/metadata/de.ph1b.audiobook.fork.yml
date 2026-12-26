@@ -1,0 +1,19 @@
+Categories:
+  - Reading
+License: GPL-3.0-only
+AuthorName: André Parames
+AuthorEmail: andre@andreparames.com
+WebSite: https://github.com/andreparames/Voice
+SourceCode: https://github.com/andreparames/Voice
+IssueTracker: https://github.com/andreparames/Voice/issues
+Changelog: https://github.com/andreparames/Voice/releases
+
+Name: Voice fork
+AutoName: Voice
+Summary: Audiobook player
+Description: |-
+  Personal fork of the Voice audiobook player, published from
+  github.com/andreparames/Voice.
+
+AutoUpdateMode: None
+UpdateCheckMode: None

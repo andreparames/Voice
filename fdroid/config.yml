@@ -1,0 +1,9 @@
+# Public F-Droid repository settings. Passwords are injected in CI and never committed.
+repo_url: https://andreparames.github.io/Voice/fdroid/repo
+repo_name: Voice fork
+repo_description: >-
+  Personal F-Droid repository for the Voice audiobook player fork.
+archive_older: 0
+repo_maxage: 14
+keystore: keystore.p12
+repo_keyalias: fdroidrepo

@@ -1,0 +1,135 @@
+name: Publish F-Droid repo
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fdroid-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/build_setup
+
+      - name: Install fdroidserver
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xmlsec1 libmagic1
+          python3 -m venv "$RUNNER_TEMP/fdroidvenv"
+          "$RUNNER_TEMP/fdroidvenv/bin/pip" install --upgrade pip
+          "$RUNNER_TEMP/fdroidvenv/bin/pip" install "setuptools<81" fdroidserver
+          echo "$RUNNER_TEMP/fdroidvenv/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/fdroidvenv/bin/fdroid" --version
+
+      - name: Build signed APK
+        env:
+          APK_KEYSTORE_BASE64: ${{ secrets.APK_KEYSTORE_BASE64 }}
+          APK_STORE_PASSWORD: ${{ secrets.APK_STORE_PASSWORD }}
+          APK_KEY_ALIAS: ${{ secrets.APK_KEY_ALIAS }}
+          APK_KEY_PASSWORD: ${{ secrets.APK_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION_CODE="$(date +%s)"
+          VERSION_NAME="1.0.${GITHUB_RUN_NUMBER}"
+          printf '%s' "$APK_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/apk.keystore"
+          chmod 600 "$RUNNER_TEMP/apk.keystore"
+          ./gradlew :app:assembleFossRelease \
+            -Pvoice.versionName="$VERSION_NAME" \
+            -Pvoice.versionCode="$VERSION_CODE" \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/apk.keystore" \
+            -Pandroid.injected.signing.store.password="$APK_STORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$APK_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$APK_KEY_PASSWORD"
+          mkdir -p fdroid/repo
+          cp app/build/outputs/apk/foss/release/app-foss-release.apk \
+            "fdroid/repo/de.ph1b.audiobook.fork_${VERSION_CODE}.apk"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/apk.keystore"
+
+      - name: Build F-Droid repo
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 -d > fdroid/keystore.p12
+          chmod 600 fdroid/keystore.p12
+          expected="$(tr -d '[:space:]' < fdroid/fingerprint.txt | tr 'A-F' 'a-f')"
+          keytool -exportcert -keystore fdroid/keystore.p12 -alias fdroidrepo \
+            -storetype PKCS12 -storepass "$FDROID_KEYSTORE_PASS" -file "$RUNNER_TEMP/repo.cer"
+          actual="$(sha256sum "$RUNNER_TEMP/repo.cer" | awk '{print $1}')"
+          rm -f "$RUNNER_TEMP/repo.cer"
+          if [ "$actual" != "$expected" ]; then
+            echo "Repository keystore fingerprint does not match fdroid/fingerprint.txt" >&2
+            exit 1
+          fi
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          FDROID_KEYSTORE_PASS="$FDROID_KEYSTORE_PASS" SDK_PATH="$SDK_PATH" python3 <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path("fdroid/config.yml")
+          with path.open("a", encoding="utf-8") as fh:
+              fh.write("\nkeystorepass: " + json.dumps(os.environ["FDROID_KEYSTORE_PASS"]) + "\n")
+              fh.write("keypass: " + json.dumps(os.environ["FDROID_KEYSTORE_PASS"]) + "\n")
+              fh.write("sdk_path: " + json.dumps(os.environ["SDK_PATH"]) + "\n")
+          PY
+          chmod 600 fdroid/config.yml
+          cd fdroid
+          fdroid update --pretty
+          rm -f keystore.p12 config.yml
+          mkdir -p ../site/fdroid
+          mv repo ../site/fdroid/repo
+          ls -la ../site/fdroid/repo
+
+      - name: Assemble Pages site
+        run: |
+          set -euo pipefail
+          FP="$(tr -d '[:space:]' < fdroid/fingerprint.txt | tr 'a-f' 'A-F')"
+          REPO_URL="https://andreparames.github.io/Voice/fdroid/repo"
+          cat > site/index.html <<EOF
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Voice fork F-Droid repo</title>
+          </head>
+          <body>
+            <h1>Voice fork F-Droid repository</h1>
+            <p>Add this repository in F-Droid:</p>
+            <p><a href="${REPO_URL}?fingerprint=${FP}">${REPO_URL}?fingerprint=${FP}</a></p>
+          </body>
+          </html>
+          EOF
+
+      - uses: actions/upload-pages-artifact@v7
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
