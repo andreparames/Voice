@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Kustuta minu failid</string>
     <string name="book.delete.dialog.message">Failid kustutatakse su seadmest jäädavalt. Neid ei saa enam taastada.</string>
     <string name="book.delete.dialog.title">Kustuta heliraamat</string>
+    <string name="book.delete_all.dialog.title">Kas kustutada kõik kuulatud heliraamatud?</string>
     <string name="book.download.action">Laadi alla</string>
     <string name="book.download.failed">Allalaadimine ei õnnestunud</string>
     <string name="book.download.needs_sd_card">Allalaadimiseks sisesta SD-kaart</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Kuulatud</string>
     <string name="library.category.current.title">Kuulamisel</string>
     <string name="library.category.not_started.title">Kuulamise ootel</string>
+    <string name="library.completed.delete_all">Kustuta kõik</string>
     <string name="library.continue_listening">Jätka kuulamist</string>
     <string name="library.empty.add_first_book">Lisame nüüd üheskoos heliraamatute kausta ja sa saad alustada kuulamisega!</string>
     <string name="library.empty.title">Heliraamatuid ei leitud</string>

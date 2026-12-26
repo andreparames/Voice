@@ -147,6 +147,8 @@
     <string name="book.delete.dialog.message">This deletes the files from your device for good. You can\'t get them back.</string>
     <!-- Title for the delete-book confirmation dialog. -->
     <string name="book.delete.dialog.title">Delete Book</string>
+    <!-- Title of the sheet that deletes the files of all completed books at once. -->
+    <string name="book.delete_all.dialog.title">Delete all completed books?</string>
     <!-- Bottom-sheet action that downloads a book from the Audiobookshelf server, so it plays without a connection. -->
     <string name="book.download.action">Download</string>
     <!-- Shown when the download of a server book stopped with an error: in the book actions sheet, in the downloads in the settings and in a notification. -->
@@ -504,6 +506,8 @@
     <string name="library.category.current.title">Current</string>
     <!-- Library category header for books not started yet. -->
     <string name="library.category.not_started.title">Not started yet</string>
+    <!-- Button at the end of the Completed section header. Opens the sheet that deletes the files of all completed books at once. -->
+    <string name="library.completed.delete_all">Delete all</string>
     <!-- Label above the hero card on the library screen that resumes the current audiobook. -->
     <string name="library.continue_listening">Continue listening</string>
     <!-- Empty-state prompt on the audiobook folders screen while there are no folders. -->

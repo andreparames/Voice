@@ -79,6 +79,7 @@
     <string name="book.delete.dialog.confirm_files">מחיקת הקבצים שלי</string>
     <string name="book.delete.dialog.message">הקבצים יימחקו לצמיתות מהמכשיר שלכם. לא ניתן יהיה לשחזר אותם.</string>
     <string name="book.delete.dialog.title">מחיקת ספר</string>
+    <string name="book.delete_all.dialog.title">מחיקת כל הספרים שהושלמו?</string>
     <string name="book.download.action">הורדה</string>
     <string name="book.download.failed">ההורדה לא הושלמה</string>
     <string name="book.download.needs_sd_card">יש להכניס כרטיס SD כדי להוריד</string>
@@ -321,6 +322,7 @@
     <string name="library.category.completed.title">הושלמו</string>
     <string name="library.category.current.title">בהאזנה</string>
     <string name="library.category.not_started.title">טרם הותחלו</string>
+    <string name="library.completed.delete_all">מחיקת הכול</string>
     <string name="library.continue_listening">המשך האזנה</string>
     <string name="library.empty.add_first_book">בואו נוסיף את תיקיית הקולספר שלכם כדי שתוכלו להתחיל להאזין!</string>
     <string name="library.empty.title">לא נמצאו קולספרים</string>

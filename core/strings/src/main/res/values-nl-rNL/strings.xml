@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Mijn bestanden verwijderen</string>
     <string name="book.delete.dialog.message">De bestanden worden voorgoed van je apparaat verwijderd. Je kunt ze niet terugkrijgen.</string>
     <string name="book.delete.dialog.title">Boek verwijderen</string>
+    <string name="book.delete_all.dialog.title">Alle voltooide boeken verwijderen?</string>
     <string name="book.download.action">Downloaden</string>
     <string name="book.download.failed">De download is niet gelukt</string>
     <string name="book.download.needs_sd_card">Plaats de SD-kaart om te downloaden</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Voltooid</string>
     <string name="library.category.current.title">Huidig</string>
     <string name="library.category.not_started.title">Nog niet begonnen</string>
+    <string name="library.completed.delete_all">Alles verwijderen</string>
     <string name="library.continue_listening">Verder luisteren</string>
     <string name="library.empty.add_first_book">Laten we je luisterboekmap toevoegen om te beginnen met luisteren!</string>
     <string name="library.empty.title">Geen luisterboeken gevonden</string>

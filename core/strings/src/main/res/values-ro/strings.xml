@@ -79,6 +79,7 @@
     <string name="book.delete.dialog.confirm_files">Șterge fișierele mele</string>
     <string name="book.delete.dialog.message">Fișierele vor fi șterse definitiv de pe dispozitivul tău. Nu le vei mai putea recupera.</string>
     <string name="book.delete.dialog.title">Șterge cartea</string>
+    <string name="book.delete_all.dialog.title">Ștergi toate cărțile terminate?</string>
     <string name="book.download.action">Descarcă</string>
     <string name="book.download.failed">Descărcarea nu s-a finalizat</string>
     <string name="book.download.needs_sd_card">Introdu cardul SD pentru a descărca</string>
@@ -321,6 +322,7 @@
     <string name="library.category.completed.title">Cărți terminate</string>
     <string name="library.category.current.title">Cărți în curs</string>
     <string name="library.category.not_started.title">Cărți neîncepute încă</string>
+    <string name="library.completed.delete_all">Șterge tot</string>
     <string name="library.continue_listening">Continuă ascultarea</string>
     <string name="library.empty.add_first_book">Adaugă directorul cu cărțile tale și poți să începi!</string>
     <string name="library.empty.title">Nu s-au găsit cărți audio</string>

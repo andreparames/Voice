@@ -79,6 +79,7 @@
     <string name="book.delete.dialog.confirm_files">Elimina i miei file</string>
     <string name="book.delete.dialog.message">I file verranno eliminati definitivamente dal tuo dispositivo. Non potrai recuperarli.</string>
     <string name="book.delete.dialog.title">Elimina libro</string>
+    <string name="book.delete_all.dialog.title">Eliminare tutti i libri completati?</string>
     <string name="book.download.action">Scarica</string>
     <string name="book.download.failed">Il download non è stato completato</string>
     <string name="book.download.needs_sd_card">Inserisci la scheda SD per scaricare</string>
@@ -321,6 +322,7 @@
     <string name="library.category.completed.title">Completato</string>
     <string name="library.category.current.title">In corso</string>
     <string name="library.category.not_started.title">Non ancora iniziato</string>
+    <string name="library.completed.delete_all">Elimina tutto</string>
     <string name="library.continue_listening">Continua ad ascoltare</string>
     <string name="library.empty.add_first_book">Aggiungiamo la tua cartella degli audiolibri per iniziare ad ascoltare!</string>
     <string name="library.empty.title">Nessun audiolibro trovato</string>

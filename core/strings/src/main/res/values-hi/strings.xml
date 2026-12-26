@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">मेरी फ़ाइलें हटाएँ</string>
     <string name="book.delete.dialog.message">इससे फ़ाइलें आपके डिवाइस से हमेशा के लिए हट जाएँगी। उन्हें वापस नहीं लाया जा सकता।</string>
     <string name="book.delete.dialog.title">पुस्तक हटाएँ</string>
+    <string name="book.delete_all.dialog.title">सभी पूर्ण पुस्तकें हटाएँ?</string>
     <string name="book.download.action">डाउनलोड करें</string>
     <string name="book.download.failed">डाउनलोड पूरा नहीं हुआ</string>
     <string name="book.download.needs_sd_card">डाउनलोड करने के लिए SD कार्ड लगाएँ</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">पूर्ण</string>
     <string name="library.category.current.title">जारी</string>
     <string name="library.category.not_started.title">अभी शुरू नहीं</string>
+    <string name="library.completed.delete_all">सभी हटाएँ</string>
     <string name="library.continue_listening">सुनना जारी रखें</string>
     <string name="library.empty.add_first_book">चलिए आपका ऑडियोबुक फ़ोल्डर जोड़ते हैं ताकि आप सुनना शुरू कर सकें!</string>
     <string name="library.empty.title">कोई ऑडियोबुक नहीं मिली</string>

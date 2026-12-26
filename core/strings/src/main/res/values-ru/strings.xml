@@ -82,6 +82,7 @@
     <string name="book.delete.dialog.confirm_files">Удалить файлы</string>
     <string name="book.delete.dialog.message">Файлы будут навсегда удалены с вашего устройства. Восстановить их не получится.</string>
     <string name="book.delete.dialog.title">Удалить книгу</string>
+    <string name="book.delete_all.dialog.title">Удалить все прослушанные книги?</string>
     <string name="book.download.action">Скачать</string>
     <string name="book.download.failed">Скачивание не завершилось</string>
     <string name="book.download.needs_sd_card">Вставьте SD-карту, чтобы скачать</string>
@@ -340,6 +341,7 @@
     <string name="library.category.completed.title">Прослушанные</string>
     <string name="library.category.current.title">Слушаю</string>
     <string name="library.category.not_started.title">Непрослушанные</string>
+    <string name="library.completed.delete_all">Удалить всё</string>
     <string name="library.continue_listening">Продолжить прослушивание</string>
     <string name="library.empty.add_first_book">Давайте выберем папку с аудиокнигами!</string>
     <string name="library.empty.title">Аудиокниги не найдены</string>

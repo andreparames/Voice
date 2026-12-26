@@ -82,6 +82,7 @@
     <string name="book.delete.dialog.confirm_files">Видалити мої файли</string>
     <string name="book.delete.dialog.message">Файли буде назавжди видалено з вашого пристрою. Відновити їх не вдасться.</string>
     <string name="book.delete.dialog.title">Видалити книгу</string>
+    <string name="book.delete_all.dialog.title">Видалити всі завершені книги?</string>
     <string name="book.download.action">Завантажити</string>
     <string name="book.download.failed">Завантаження не завершилося</string>
     <string name="book.download.needs_sd_card">Вставте SD-картку, щоб завантажити</string>
@@ -340,6 +341,7 @@
     <string name="library.category.completed.title">Завершені</string>
     <string name="library.category.current.title">Поточні</string>
     <string name="library.category.not_started.title">Ще не початі</string>
+    <string name="library.completed.delete_all">Видалити все</string>
     <string name="library.continue_listening">Продовжити слухання</string>
     <string name="library.empty.add_first_book">Давайте додамо папку з аудіокнигами, щоб ви могли почати прослуховування!</string>
     <string name="library.empty.title">Аудіокниг не знайдено</string>

@@ -82,6 +82,7 @@
     <string name="book.delete.dialog.confirm_files">Usuń moje pliki</string>
     <string name="book.delete.dialog.message">Pliki zostaną trwale usunięte z twojego urządzenia. Nie da się ich odzyskać.</string>
     <string name="book.delete.dialog.title">Usuń książkę</string>
+    <string name="book.delete_all.dialog.title">Usunąć wszystkie ukończone książki?</string>
     <string name="book.download.action">Pobierz</string>
     <string name="book.download.failed">Nie udało się dokończyć pobierania</string>
     <string name="book.download.needs_sd_card">Włóż kartę SD, aby pobrać</string>
@@ -340,6 +341,7 @@
     <string name="library.category.completed.title">Ukończone</string>
     <string name="library.category.current.title">Aktualne</string>
     <string name="library.category.not_started.title">Nierozpoczęte</string>
+    <string name="library.completed.delete_all">Usuń wszystko</string>
     <string name="library.continue_listening">Słuchaj dalej</string>
     <string name="library.empty.add_first_book">Dodajmy twój folder z audiobookami aby rozpocząć słuchanie!</string>
     <string name="library.empty.title">Nie znaleziono audiobooków</string>

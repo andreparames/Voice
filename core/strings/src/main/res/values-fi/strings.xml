@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Poista tiedostoni</string>
     <string name="book.delete.dialog.message">Tiedostot poistetaan laitteeltasi pysyvästi. Et voi palauttaa niitä.</string>
     <string name="book.delete.dialog.title">Poista kirja</string>
+    <string name="book.delete_all.dialog.title">Poistetaanko kaikki kuunnellut kirjat?</string>
     <string name="book.download.action">Lataa</string>
     <string name="book.download.failed">Lataus ei onnistunut</string>
     <string name="book.download.needs_sd_card">Aseta SD-kortti, jotta voit ladata</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Kuunneltu</string>
     <string name="library.category.current.title">Nykyinen</string>
     <string name="library.category.not_started.title">Ei vielä aloitettu</string>
+    <string name="library.completed.delete_all">Poista kaikki</string>
     <string name="library.continue_listening">Jatka kuuntelua</string>
     <string name="library.empty.add_first_book">Lisätään äänikirjakansiosi jotta voit aloittaa kuuntelemisen!</string>
     <string name="library.empty.title">Äänikirjoja ei löytynyt</string>

@@ -5,6 +5,7 @@ import androidx.compose.runtime.State
 import kotlin.time.Duration
 import voice.core.data.BookCategory
 import voice.core.data.BookId
+import voice.features.bookOverview.deleteBook.DeleteCompletedViewState
 import voice.features.bookOverview.select.SelectionEditViewState
 import voice.features.bookOverview.select.SelectionViewState
 
@@ -37,6 +38,8 @@ data class BookOverviewViewState(
   val supportCardHours: Int? = null,
   val showFreeBooksStart: Boolean = false,
   val showFindMoreFreeBooks: Boolean = false,
+  val deletableCompletedCount: Int = 0,
+  val deleteCompleted: DeleteCompletedViewState? = null,
 ) {
 
   // product: a switch only shows once it has something to filter, so a library without it stays as

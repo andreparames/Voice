@@ -47,10 +47,20 @@ class DeleteBookViewModelTest {
   private val navigator = mockk<Navigator>(relaxUnitFun = true)
   private val playerController = mockk<PlayerController>(relaxUnitFun = true)
   private val currentBookStore = CurrentBookStore(MemoryDataStore(book.id)) { true }
+  private val dispatcherProvider =
+    DispatcherProvider(
+      main = dispatcher,
+      io = dispatcher + onIoDispatcher.asContextElement(true),
+      mainImmediate = dispatcher,
+    )
 
   private val viewModel =
     DeleteBookViewModel(
-      application = ApplicationProvider.getApplicationContext(),
+      bookFileDeleter =
+        BookFileDeleter(
+          application = ApplicationProvider.getApplicationContext(),
+          dispatcherProvider = dispatcherProvider,
+        ),
       mediaScanTrigger = mockk(relaxed = true),
       repo =
         mockk<BookRepository> {
@@ -59,12 +69,7 @@ class DeleteBookViewModelTest {
       navigator = navigator,
       playerController = playerController,
       currentBookStore = currentBookStore,
-      dispatcherProvider =
-        DispatcherProvider(
-          main = dispatcher,
-          io = dispatcher + onIoDispatcher.asContextElement(true),
-          mainImmediate = dispatcher,
-        ),
+      dispatcherProvider = dispatcherProvider,
     )
 
   @Test

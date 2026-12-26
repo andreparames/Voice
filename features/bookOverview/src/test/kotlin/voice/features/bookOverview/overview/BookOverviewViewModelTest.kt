@@ -28,6 +28,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -84,6 +85,9 @@ import voice.features.bookOverview.MemoryDataStore
 import voice.features.bookOverview.TestLifecycleOwner
 import voice.features.bookOverview.book
 import voice.features.bookOverview.chapter
+import voice.features.bookOverview.deleteBook.CompletedBooksDeleter
+import voice.features.bookOverview.deleteBook.DeleteCompletedResult
+import voice.features.bookOverview.deleteBook.DeleteCompletedViewState
 import voice.features.bookOverview.freeBooks.LibraryFreeBooks
 import voice.features.bookOverview.hideBook.BookHider
 import voice.features.bookOverview.hideBook.HiddenBooks
@@ -199,6 +203,7 @@ class BookOverviewViewModelTest {
         freeBooks = freeBooks(),
         freeBookLibrary = mockk { every { hasBooks } returns flowOf(false) },
         freeBooksExperiment = mockk { every { inTestGroup } returns flowOf(false) },
+        completedBooksDeleter = mockk(relaxed = true),
       )
 
     backgroundScope
@@ -319,6 +324,7 @@ class BookOverviewViewModelTest {
         freeBooks = freeBooks(),
         freeBookLibrary = mockk { every { hasBooks } returns flowOf(false) },
         freeBooksExperiment = mockk { every { inTestGroup } returns flowOf(false) },
+        completedBooksDeleter = mockk(relaxed = true),
       )
 
     backgroundScope
@@ -1897,6 +1903,140 @@ class BookOverviewViewModelTest {
     assertEquals(BookTime.Remaining("0:19"), state.book(started.id).time)
   }
 
+  @Test
+  fun `delete all completed counts only local completed books the library shows`() = runTest {
+    val finished =
+      book(status = BookCategory.FINISHED, chapters = listOf(chapter(), chapter(), chapter()))
+    val streamed = book(id = BookId("abs://item/dune"), status = BookCategory.FINISHED)
+    val audioSeries = book(id = BookId("podcast://series/emma"), status = BookCategory.FINISHED)
+    val hidden = book(status = BookCategory.FINISHED, hidden = true)
+    val current = book(time = 1_000)
+    val viewModel =
+      viewModel(
+        repo = libraryRepo(finished, streamed, audioSeries, hidden, current),
+        currentBookId = current.id,
+      )
+    val state = viewModel.stateIn(backgroundScope)
+    assertEquals(
+      expected = 1,
+      actual = state.first { !it.isLoading }.deletableCompletedCount,
+    )
+
+    viewModel.onDeleteCompletedClick()
+
+    val sheet = state.first { it.deleteCompleted != null }.deleteCompleted
+    assertEquals(
+      expected =
+        DeleteCompletedViewState(bookCount = 1, fileCount = 3, deleteCheckBoxChecked = false),
+      actual = sheet,
+    )
+  }
+
+  @Test
+  fun `delete all completed only deletes after the checkbox is ticked`() = runTest {
+    val finished = book(status = BookCategory.FINISHED, chapters = listOf(chapter(), chapter()))
+    val deleter = mockk<CompletedBooksDeleter>(relaxed = true)
+    coEvery { deleter.delete(any(), any()) } returns
+      DeleteCompletedResult(deletedBooks = 1, deletedFiles = 2, failedBooks = 0)
+    val viewModel =
+      viewModel(
+        repo = libraryRepo(finished),
+        completedBooksDeleter = deleter,
+      )
+    val state = viewModel.stateIn(backgroundScope)
+    state.first { !it.isLoading }
+    viewModel.onDeleteCompletedClick()
+    state.first { it.deleteCompleted != null }
+
+    viewModel.onConfirmDeleteCompleted()
+    coVerify(exactly = 0) {
+      val _ = deleter.delete(any(), any())
+    }
+    assertNotNull(state.value.deleteCompleted)
+
+    viewModel.onDeleteCompletedCheck(true)
+    state.first { it.deleteCompleted?.deleteCheckBoxChecked == true }
+    viewModel.onConfirmDeleteCompleted()
+
+    coVerify(exactly = 1) {
+      val _ = deleter.delete(listOf(finished), any())
+    }
+    state.first { it.deleteCompleted == null }
+  }
+
+  @Test
+  fun `deleting completed books keeps the sheet open with progress until it finishes`() = runTest {
+    val first = book(status = BookCategory.FINISHED, chapters = listOf(chapter()))
+    val second = book(status = BookCategory.FINISHED, chapters = listOf(chapter()))
+    val gate = CompletableDeferred<Unit>()
+    val deleter = mockk<CompletedBooksDeleter>()
+    coEvery { deleter.delete(any(), any()) } coAnswers
+      {
+        val onProgress = secondArg<(Int) -> Unit>()
+        onProgress(1)
+        gate.await()
+        DeleteCompletedResult(deletedBooks = 2, deletedFiles = 2, failedBooks = 0)
+      }
+    val viewModel =
+      viewModel(
+        repo = libraryRepo(first, second),
+        completedBooksDeleter = deleter,
+      )
+    val state = viewModel.stateIn(backgroundScope)
+    state.first { !it.isLoading }
+    viewModel.onDeleteCompletedClick()
+    state.first { it.deleteCompleted != null }
+    viewModel.onDeleteCompletedCheck(true)
+
+    viewModel.onConfirmDeleteCompleted()
+
+    val deleting = state.first { it.deleteCompleted?.deleting == true }.deleteCompleted
+    assertEquals(expected = 1, actual = deleting?.processedCount)
+    assertEquals(expected = 0.5F, actual = deleting?.progress)
+    assertEquals(expected = false, actual = deleting?.confirmButtonEnabled)
+    gate.complete(Unit)
+    state.first { it.deleteCompleted == null }
+  }
+
+  @Test
+  fun `a failed delete all reports the books that stayed`() = runTest {
+    val finished = book(status = BookCategory.FINISHED)
+    val deleter = mockk<CompletedBooksDeleter>(relaxed = true)
+    coEvery { deleter.delete(any(), any()) } returns
+      DeleteCompletedResult(deletedBooks = 0, deletedFiles = 0, failedBooks = 1)
+    val viewModel = viewModel(repo = libraryRepo(finished), completedBooksDeleter = deleter)
+    val state = viewModel.stateIn(backgroundScope)
+    val failed = mutableListOf<Unit>()
+    backgroundScope.launch(testDispatcher) {
+      viewModel.completedDeletionFailed.collect { failed += it }
+    }
+    state.first { !it.isLoading }
+    viewModel.onDeleteCompletedClick()
+    state.first { it.deleteCompleted != null }
+    viewModel.onDeleteCompletedCheck(true)
+    viewModel.onConfirmDeleteCompleted()
+
+    assertEquals(expected = listOf(Unit), actual = failed)
+  }
+
+  @Test
+  fun `closing the delete all sheet keeps the books`() = runTest {
+    val finished = book(status = BookCategory.FINISHED)
+    val deleter = mockk<CompletedBooksDeleter>(relaxed = true)
+    val viewModel = viewModel(repo = libraryRepo(finished), completedBooksDeleter = deleter)
+    val state = viewModel.stateIn(backgroundScope)
+    state.first { !it.isLoading }
+    viewModel.onDeleteCompletedClick()
+    state.first { it.deleteCompleted != null }
+
+    viewModel.onDeleteCompletedDismiss()
+
+    state.first { it.deleteCompleted == null }
+    coVerify(exactly = 0) {
+      val _ = deleter.delete(any(), any())
+    }
+  }
+
   private fun BookOverviewViewModel.stateIn(
     scope: CoroutineScope,
   ): StateFlow<BookOverviewViewState> = scope.launchStartedMolecule { state() }
@@ -1979,6 +2119,7 @@ class BookOverviewViewModelTest {
     freeBooks: LibraryFreeBooks = freeBooks(),
     hasFreeBooks: Boolean = false,
     inFreeBooksTest: Boolean = false,
+    completedBooksDeleter: CompletedBooksDeleter = mockk(relaxed = true),
   ): BookOverviewViewModel {
     return BookOverviewViewModel(
       repo = repo,
@@ -2023,6 +2164,7 @@ class BookOverviewViewModelTest {
       freeBooks = freeBooks,
       freeBookLibrary = mockk { every { hasBooks } returns flowOf(hasFreeBooks) },
       freeBooksExperiment = mockk { every { inTestGroup } returns flowOf(inFreeBooksTest) },
+      completedBooksDeleter = completedBooksDeleter,
     )
   }
 

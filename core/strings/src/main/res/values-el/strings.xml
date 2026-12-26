@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Διαγραφή των αρχείων μου</string>
     <string name="book.delete.dialog.message">Τα αρχεία θα διαγραφούν οριστικά από τη συσκευή σας. Δεν θα μπορείτε να τα ανακτήσετε.</string>
     <string name="book.delete.dialog.title">Διαγραφή βιβλίου</string>
+    <string name="book.delete_all.dialog.title">Διαγραφή όλων των ολοκληρωμένων βιβλίων;</string>
     <string name="book.download.action">Λήψη</string>
     <string name="book.download.failed">Η λήψη δεν ολοκληρώθηκε</string>
     <string name="book.download.needs_sd_card">Τοποθετήστε την κάρτα SD για λήψη</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Ολοκληρωμένα</string>
     <string name="library.category.current.title">Τρέχοντα</string>
     <string name="library.category.not_started.title">Μη διαβασμένα</string>
+    <string name="library.completed.delete_all">Διαγραφή όλων</string>
     <string name="library.continue_listening">Συνέχεια ακρόασης</string>
     <string name="library.empty.add_first_book">Ας προσθέσουμε το φάκελο των ηχητικών βιβλίων για να αρχίσετε την ακρόαση!</string>
     <string name="library.empty.title">Δεν βρέθηκαν ηχητικά βιβλία</string>

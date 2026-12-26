@@ -76,6 +76,7 @@
     <string name="book.delete.dialog.confirm_files">Slet mine filer</string>
     <string name="book.delete.dialog.message">Filerne slettes for altid fra din enhed. Du kan ikke få dem tilbage.</string>
     <string name="book.delete.dialog.title">Slet bog</string>
+    <string name="book.delete_all.dialog.title">Slet alle afsluttede bøger?</string>
     <string name="book.download.action">Download</string>
     <string name="book.download.failed">Downloaden blev ikke færdig</string>
     <string name="book.download.needs_sd_card">Sæt SD-kortet i for at downloade</string>
@@ -302,6 +303,7 @@
     <string name="library.category.completed.title">Afsluttet</string>
     <string name="library.category.current.title">Igangværende</string>
     <string name="library.category.not_started.title">Endnu ikke startet</string>
+    <string name="library.completed.delete_all">Slet alle</string>
     <string name="library.continue_listening">Lyt videre</string>
     <string name="library.empty.add_first_book">Lad os tilføje din lydbogsmappe, så du kan begynde at lytte!</string>
     <string name="library.empty.title">Ingen lydbøger fundet</string>
